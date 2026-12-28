@@ -1,0 +1,79 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeShare - Profile</title>
+  <link rel="stylesheet" href="/static/css/profile.css">
+</head>
+<body>
+  <nav>
+    <a href="/timeline">Home</a>
+    <a href="/search">Search</a>
+    <a href="/profile/{{ current_user }}">Profile</a>
+    <button id="sign-out">Sign Out</button>
+  </nav>
+  {% if request.query_params.get('msg') %}
+    <div class="flash">
+      {{ request.query_params.get('msg') }}
+    </div>
+  {% endif %}
+  <main>
+    <div class="profile">
+      <h2>{{ profile_user.username }}</h2>
+      <p>Followers: <a href="/followers/{{ profile_user.username }}">{{ profile_user.followers|length }}</a></p>
+      <p>Following: <a href="/following/{{ profile_user.username }}">{{ profile_user.following|length }}</a></p>
+      {% if current_user != profile_user.username %}
+        {% if is_following %}
+          <form method="POST" action="/unfollow/{{ profile_user.username }}"><button type="submit">Unfollow</button></form>
+        {% else %}
+          <form method="POST" action="/follow/{{ profile_user.username }}"><button type="submit">Follow</button></form>
+        {% endif %}
+      {% endif %}
+      {% if current_user == profile_user.username %}
+        <form method="POST" action="/post" enctype="multipart/form-data">
+          <textarea name="caption" placeholder="Caption" required></textarea>
+          <input type="file" name="image" accept="image/png,image/jpeg" required>
+          <button type="submit">Post</button>
+        </form>
+      {% endif %}
+
+      <h3>Posts</h3>
+      {% for post in posts %}
+        <div class="post">
+          <img src="{{ post.Image }}" alt="Post Image">
+          <p>{{ post.Caption }}</p>
+          <p>By {{ post.Username }} on {{ post.Date }}</p>
+
+          <h4>Comments</h4>
+          {% set comments = post.Comments|sort(attribute='date', reverse=True) %}
+          {% for comment in comments[:5] %}
+            <p><strong>{{ comment.username }}</strong>: {{ comment.comment }}</p>
+          {% endfor %}
+          {% if comments|length > 5 %}
+            <details>
+              <summary>Show more comments ({{ comments|length - 5 }})</summary>
+              {% for comment in comments[5:] %}
+                <p><strong>{{ comment.username }}</strong>: {{ comment.comment }}</p>
+              {% endfor %}
+            </details>
+          {% endif %}
+
+          <form method="POST" action="/comment/{{ post.id }}">
+            <input type="text" name="comment" placeholder="Add a comment" maxlength="200" required>
+            <button type="submit">Comment</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  </main>
+  <div id="login-box" hidden>
+    <h2>Login / Sign Up</h2>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="button" id="sign-up">Sign Up</button>
+    <button type="button" id="login">Login</button>
+    <p id="error-message"></p>
+</div>
+  <script type="module" src="/static/js/firebase-login.js"></script>
+</body>
+</html>

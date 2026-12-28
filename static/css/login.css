@@ -1,0 +1,181 @@
+/* login.css */
+
+/* Basic Reset and Body Styling */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(to bottom right, #ffdc7d, #f585b8, #918ee1); /* Instagram-like gradient background */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navigation Styling (Basic - assuming it exists) */
+nav {
+    background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+    padding: 15px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: flex-end; /*  items to the right */
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #e1306c; /* pink */
+}
+
+nav button {
+    margin-left: 20px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #e1306c; /* pink */
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+nav button:hover {
+    background-color: #c13584; /* Darker pink */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+/* Main Content Area */
+main {
+    flex-grow: 1; /* Takes up remaining space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Login Box Styling */
+#login-box {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 100%;
+    max-width: 400px; /* Max width for the form */
+    box-sizing: border-box; /* Include padding in width */
+    animation: fadeInScale 0.8s ease-out; /* Simple entrance animation */
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#login-box h2 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 1.8rem;
+}
+
+#login-box input[type="email"],
+#login-box input[type="password"] {
+    width: calc(100% - 20px); /* Adjusting width for padding */
+    padding: 12px 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; /* Include padding and border in element's total width and height */
+}
+
+#login-box input[type="email"]:focus,
+#login-box input[type="password"]:focus {
+    border-color: #e1306c; /*  pink on focus */
+    box-shadow: 0 0 8px rgba(225, 48, 108, 0.3);
+    outline: none; /* Remove default outline */
+}
+
+#login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+#login-box button#sign-up {
+    background-color: #2ecc71; /* Green for sign up */
+    color: white;
+}
+
+#login-box button#sign-up:hover {
+    background-color: #27ae60; /* Darker green */
+    transform: translateY(-2px);
+}
+
+#login-box button#login {
+    background-color: #3498db; /* Blue for login */
+    color: white;
+    margin-bottom: 20px;
+}
+
+#login-box button#login:hover {
+    background-color: #2980b9; /* Darker blue */
+    transform: translateY(-2px);
+}
+
+#login-box p#error-message {
+    color: #e74c3c; /* Red for error messages */
+    font-size: 0.9rem;
+    min-height: 1em; /* Reserve space even if empty */
+    margin-top: 15px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    #login-box {
+        padding: 25px;
+        border-radius: 5px; /* Slightly smaller radius on smaller screens */
+    }
+
+    #login-box h2 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    #login-box input[type="email"],
+    #login-box input[type="password"],
+    #login-box button {
+        font-size: 1rem;
+        padding: 10px;
+    }
+
+    nav {
+        flex-direction: column; /* Stack nav items vertically */
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    nav a, nav button {
+        margin: 5px 0;
+    }
+}

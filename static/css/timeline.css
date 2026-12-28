@@ -1,0 +1,304 @@
+/* timeline.css */
+
+/* Basic Reset and Body Styling */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #fafafa; /* Light grey background */
+    color: #262626; /* Dark grey text */
+    min-height: 100vh;
+}
+
+/* Navigation Styling */
+nav {
+    background-color: #ffffff; /* White background */
+    border-bottom: 1px solid #dbdbdb; /* Light grey border bottom */
+    padding: 10px 20px;
+    display: flex;
+    justify-content: flex-end; /* Align items to the right */
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); /* Subtle shadow */
+    position: sticky; /* Make nav sticky */
+    top: 0; /* Stick to the top */
+    z-index: 1000; /* Ensure it's above other content */
+}
+
+nav a {
+    color: #262626;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #0095f6; /* Instagram blue */
+}
+
+nav button {
+    margin-left: 20px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #e1306c; /* Instagram pink/purple */
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    /* Note: Jinja display logic for sign-out button will still work */
+    /* display: inline-block; /* Controlled by Jinja/CSS property */
+}
+
+nav button:hover {
+    background-color: #c13584; /* Darker pink */
+    opacity: 0.9;
+}
+
+/* Main Content Area */
+main {
+    max-width: 600px; /* Standard width for feed content */
+    margin: 20px auto;
+    padding: 0 20px; /* Add horizontal padding on smaller screens */
+    box-sizing: border-box; /* Include padding in width */
+}
+
+/* New Post Section */
+.new-post {
+    background-color: #ffffff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #dbdbdb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.new-post h3 {
+    margin-top: 0;
+    color: #262626;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.new-post textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    font-size: 1rem;
+    resize: vertical; /* Allow vertical resizing */
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.new-post textarea:focus {
+    border-color: #0095f6;
+    outline: none;
+}
+
+.new-post input[type="file"] {
+    margin-bottom: 15px;
+    /* Basic styling for file input (hard to style consistently with pure CSS) */
+}
+
+.new-post button[type="submit"] {
+    display: block; /* Make button take full width */
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #0095f6; /* Instagram blue */
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.new-post button[type="submit"]:hover {
+    background-color: #0077cc; /* Darker blue */
+    opacity: 0.9;
+}
+
+/* Timeline Feed Styling */
+.timeline h2 {
+    text-align: center;
+    color: #262626;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+.timeline .post {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    animation: slideInUp 0.5s ease-out; /* Simple entrance animation for each post */
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timeline .post img {
+    display: block; /* Remove extra space below image */
+    max-width: 100%;
+    height: auto; /* Maintain aspect ratio */
+    margin: 0 auto 15px auto; /* Center image and add margin below */
+    border-radius: 4px;
+    border: 1px solid #dbdbdb;
+    box-sizing: border-box;
+}
+
+.timeline .post p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.timeline .post p:last-of-type {
+    color: #8e8e8e; /* Lighter color for date/author */
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+
+.timeline .post a {
+    color: #262626; /* Link color */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.timeline .post a:hover {
+    color: #0095f6; /* Instagram blue on hover */
+    text-decoration: underline;
+}
+
+/* Comments Section */
+.timeline .post h4 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    color: #262626;
+    font-size: 1.1rem;
+    border-top: 1px solid #eee; /* Separator */
+    padding-top: 15px;
+}
+
+.timeline .post .comments {
+    margin-bottom: 15px;
+}
+
+.timeline .post .comments p {
+     margin-bottom: 5px;
+     font-size: 0.95rem;
+}
+
+.timeline .post .comments strong {
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+details summary {
+    cursor: pointer;
+    padding: 8px 0;
+    font-weight: 600;
+    color: #8e8e8e; /* Grey color for summary */
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+details summary:hover {
+    color: #262626; /* Darker on hover */
+}
+
+details[open] summary {
+    color: #262626; /* Darker when open */
+}
+
+/* Comment Form */
+.timeline .post form {
+    display: flex; /* Arrange input and button side-by-side */
+    gap: 10px; /* Space between input and button */
+    margin-top: 15px;
+    border-top: 1px solid #eee; /* Separator */
+    padding-top: 15px;
+}
+
+.timeline .post form input[type="text"] {
+    flex-grow: 1; /* Input takes up most space */
+    padding: 10px;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.timeline .post form input[type="text"]:focus {
+    border-color: #0095f6;
+    outline: none;
+}
+
+.timeline .post form button[type="submit"] {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    background-color: #0095f6; /* Instagram blue */
+    color: white;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.timeline .post form button[type="submit"]:hover {
+    background-color: #0077cc; /* Darker blue */
+    opacity: 0.9;
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column; /* Stack nav items vertically */
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    nav a, nav button {
+        margin: 5px 0;
+    }
+
+    main {
+        padding: 0 10px; /* Reduce horizontal padding */
+    }
+
+    .timeline .post {
+        padding: 15px; /* Reduce post padding */
+    }
+
+    .new-post {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .timeline .post form {
+        flex-direction: column; /* Stack comment form elements */
+        gap: 5px;
+    }
+
+    .timeline .post form button[type="submit"] {
+        width: 100%; /* Make button full width */
+    }
+}

@@ -1,0 +1,8 @@
+penv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+*service-account*.json
+*.exe

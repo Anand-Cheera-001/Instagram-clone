@@ -1,0 +1,413 @@
+/* profile.css */
+
+/* Basic Reset and Body Styling - Consistent */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #fafafa; /* Light grey background */
+    color: #262626; /* Dark grey text */
+    min-height: 100vh;
+}
+
+/* Navigation Styling - Consistent */
+nav {
+    background-color: #ffffff; /* White background */
+    border-bottom: 1px solid #dbdbdb; /* Light grey border bottom */
+    padding: 10px 20px;
+    display: flex;
+    justify-content: flex-end; /*  items to the right */
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); /* Subtle shadow */
+    position: sticky; /* Make nav sticky */
+    top: 0; /* Stick to the top */
+    z-index: 1000; /*  above other content */
+}
+
+nav a {
+    color: #262626;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #0095f6; /*  blue */
+}
+
+nav button {
+    margin-left: 20px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #e1306c; /*  pink/purple */
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+nav button:hover {
+    background-color: #c13584; /* Darker pink */
+    opacity: 0.9;
+}
+
+/* Flash Message Styling */
+.flash {
+    background-color: #4CAF50; /* Green background */
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    animation: fadeOut 5s ease-in forwards; /* Simple fade out animation */
+    /* Note: Pure CSS animation won't dismiss the message, only fade it visually */
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; display: none; } /* Fade out and hide */
+}
+
+/* Main Content Area */
+main {
+    max-width: 600px; /* Standard width */
+    margin: 20px auto;
+    padding: 0 20px; /* Add horizontal padding on smaller screens */
+    box-sizing: border-box;
+}
+
+.profile {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+/* Profile Header Info */
+.profile h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #262626;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.profile p {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.profile p a {
+    color: #262626; /* Link color */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.profile p a:hover {
+     color: #0095f6; /*  blue on hover */
+     text-decoration: underline;
+}
+
+/* Follow/Unfollow Button Styling */
+.profile form button[type="submit"] {
+    display: block; /* Make button take full width */
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Style for Follow button */
+.profile form[action^="/follow"] button[type="submit"] {
+    background-color: #0095f6; /*  blue */
+    color: white;
+}
+
+.profile form[action^="/follow"] button[type="submit"]:hover {
+    background-color: #0077cc; /* Darker blue */
+    opacity: 0.9;
+}
+
+/* Style for Unfollow button */
+.profile form[action^="/unfollow"] button[type="submit"] {
+    background-color: #e1306c; /*  pink/purple */
+    color: white;
+}
+
+.profile form[action^="/unfollow"] button[type="submit"]:hover {
+    background-color: #c13584; /* Darker pink */
+    opacity: 0.9;
+}
+
+
+/* Create New Post Form (within profile) */
+.profile form[action="/post"] {
+     margin-top: 30px;
+     padding-top: 20px;
+     border-top: 1px solid #eee;
+}
+
+.profile form[action="/post"] textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    font-size: 1rem;
+    resize: vertical; /* Allow vertical resizing */
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.profile form[action="/post"] textarea:focus {
+    border-color: #0095f6;
+    outline: none;
+}
+
+.profile form[action="/post"] input[type="file"] {
+     margin-bottom: 15px;
+     display: block; /* File input on its own line */
+     /* Basic styling for file input (hard to style consistently) */
+}
+
+.profile form[action="/post"] button[type="submit"] {
+    width: auto; /* Auto width for this button */
+    display: inline-block; /* Inline-block layout */
+    padding: 10px 20px;
+    background-color: #2ecc71; /* Green for post */
+    color: white;
+}
+
+.profile form[action="/post"] button[type="submit"]:hover {
+    background-color: #27ae60; /* Darker green */
+    opacity: 0.9;
+}
+
+
+/* Posts Section Header */
+.profile h3 {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    color: #262626;
+    font-size: 1.5rem;
+    text-align: center;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+/* Individual Post Styling (Consistent with timeline.css) */
+.profile .post {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    animation: slideInUp 0.5s ease-out; /* Simple entrance animation */
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile .post img {
+    display: block; /* Remove extra space below image */
+    max-width: 100%;
+    height: auto; /* Maintain aspect ratio */
+    margin: 0 auto 15px auto; /* Center image and add margin below */
+    border-radius: 4px;
+    border: 1px solid #dbdbdb;
+    box-sizing: border-box;
+}
+
+.profile .post p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+    text-align: left; /*  post content left */
+}
+
+.profile .post p:last-of-type {
+    color: #8e8e8e; /* Lighter color for date/author */
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+
+.profile .post a {
+    color: #262626; /* Link color */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.profile .post a:hover {
+    color: #0095f6; /*  blue on hover */
+    text-decoration: underline;
+}
+
+/* Comments Section (Consistent with timeline.css) */
+.profile .post h4 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    color: #262626;
+    font-size: 1.1rem;
+    border-top: 1px solid #eee; /* Separator */
+    padding-top: 15px;
+}
+
+.profile .post .comments {
+    margin-bottom: 15px;
+}
+
+.profile .post .comments p {
+     margin-bottom: 5px;
+     font-size: 0.95rem;
+     text-align: left; /* Align comment text left */
+}
+
+.profile .post .comments strong {
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+details summary {
+    cursor: pointer;
+    padding: 8px 0;
+    font-weight: 600;
+    color: #8e8e8e; /* Grey color for summary */
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+details summary:hover {
+    color: #262626; /* Darker on hover */
+}
+
+details[open] summary {
+    color: #262626; /* Darker when open */
+}
+
+/* Comment Form (Consistent with timeline.css) */
+.profile .post form[action^="/comment"] { /* Target comment forms */
+    display: flex; /* Arrange input and button side-by-side */
+    gap: 10px; /* Space between input and button */
+    margin-top: 15px;
+    border-top: 1px solid #eee; /* Separator */
+    padding-top: 15px;
+}
+
+.profile .post form[action^="/comment"] input[type="text"] {
+    flex-grow: 1; /* Input takes up most space */
+    padding: 10px;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.profile .post form[action^="/comment"] input[type="text"]:focus {
+    border-color: #0095f6;
+    outline: none;
+}
+
+.profile .post form[action^="/comment"] button[type="submit"] {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    background-color: #0095f6; /*  blue */
+    color: white;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.profile .post form[action^="/comment"] button[type="submit"]:hover {
+    background-color: #0077cc; /* Darker blue */
+    opacity: 0.9;
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column; /* Stack nav items vertically */
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    nav a, nav button {
+        margin: 5px 0;
+    }
+
+    main {
+        padding: 0 10px; /* Reduce horizontal padding */
+    }
+
+    .profile {
+        padding: 15px; /* Reduce profile padding */
+    }
+
+    .profile h2 {
+        font-size: 1.8rem;
+    }
+
+    .profile p {
+        font-size: 1rem;
+    }
+
+    .profile form button[type="submit"] {
+        font-size: 1rem;
+        padding: 10px;
+    }
+
+    .profile h3 {
+        font-size: 1.3rem;
+    }
+
+    .profile .post {
+        padding: 15px; /* Reduce post padding */
+    }
+
+    .profile form[action="/post"] textarea,
+    .profile form[action="/post"] input[type="file"] {
+        font-size: 1rem;
+    }
+
+     .profile form[action="/post"] button[type="submit"] {
+        font-size: 1rem;
+        padding: 8px 15px;
+     }
+}
+
+@media (max-width: 400px) {
+    .profile form[action^="/comment"] {
+        flex-direction: column; /* Stack comment form elements */
+        gap: 5px;
+    }
+
+    .profile form[action^="/comment"] button[type="submit"] {
+        width: 100%; /* Make button full width */
+    }
+}
